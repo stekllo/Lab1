@@ -20,10 +20,10 @@ import com.example.lab1.ui.theme.Lab1Theme
 
 // Основной класс приложения, наследуется от ComponentActivity
 class MainActivity : ComponentActivity() {
-    // onCreate — вызывается при запуске приложения
+    // onCreate - вызывается при запуске приложения
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // setContent — задаём содержимое экрана в стиле Jetpack Compose
+        // setContent - задаём содержимое экрана в стиле Jetpack Compose
         setContent {
             Lab1Theme { // применяем тему оформления
                 Surface(
@@ -38,18 +38,18 @@ class MainActivity : ComponentActivity() {
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable // аннотация — функция является элементом интерфейса Jetpack Compose
+@Composable // аннотация - функция является элементом интерфейса Jetpack Compose
 fun MyUI() {
-    // remember + mutableStateOf — реактивные переменные
-    // при изменении значения интерфейс автоматически перерисовывается
+    // remember сохраняет значение при перерисовке экрана.
+    // mutableStateOf делает переменную реактивной - когда она меняется интерфейс сам обновляется
     var value1 by remember { mutableStateOf("") }
     var value2 by remember { mutableStateOf("") }
     var value3 by remember { mutableStateOf("") }
     var result by remember { mutableStateOf("") }
-    // контекст — нужен для всплывающих сообщений Toast
+    // контекст - нужен для всплывающих сообщений Toast
     val context = LocalContext.current
 
-    // Column — вертикальный контейнер, элементы сверху вниз
+    // Column - вертикальный контейнер, элементы сверху вниз
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -58,12 +58,13 @@ fun MyUI() {
         Text("Перемножение 3-х чисел", fontSize = 24.sp)
         Spacer(modifier = Modifier.height(16.dp))
 
-        // TextField — поле ввода текста
+        // TextField - поле ввода текста
         TextField(
             value = value1,
             onValueChange = { value1 = it },
+            //onValueChange срабатывает при каждом нажатии клавиши и записывает новый текст в переменную
+            //it - это введённый текст
             textStyle = TextStyle(fontSize = 24.sp),
-            // показываем цифровую клавиатуру
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             label = { Text("Число 1") },
             modifier = Modifier.padding(8.dp)
@@ -89,13 +90,14 @@ fun MyUI() {
         Button(
             modifier = Modifier.padding(16.dp),
             onClick = {
-                // try-catch — обработка ошибки если введено не число
+                // try-catch - обработка ошибки если введено не число
                 try {
                     val a = value1.toDouble() // преобразуем строку в число
                     val b = value2.toDouble()
                     val c = value3.toDouble()
                     result = (a * b * c).toString() // перемножаем и сохраняем
-                    // Toast — всплывающее сообщение с результатом
+                    //текст внизу экрана обновляется автоматически благодаря реактивности
+                    // Toast - всплывающее сообщение с результатом
                     Toast.makeText(context, "$a × $b × $c = ${a*b*c}", Toast.LENGTH_LONG).show()
                 } catch (_: NumberFormatException) {
                     Toast.makeText(context, "Введите числа!", Toast.LENGTH_SHORT).show()
